@@ -1,0 +1,6 @@
+package-lock.json
+**/vendor/**
+**/.medusa/**
+**/node_modules/**
+**/dist/**
+coverage

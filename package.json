@@ -1,0 +1,41 @@
+{
+  "name": "cartos",
+  "private": true,
+  "description": "CartOS — AI-driven commerce and marketing platform (monorepo)",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "free:dev-ports": "kill-port 3001 3002 3003 3004 3005 3006 5173 8000 9000",
+    "dev": "turbo run dev --filter=\"./apps/*\"",
+    "dev:core": "turbo run dev --filter=@cartos/commerce-core",
+    "dev:admin": "turbo run dev --filter=@cartos/admin-panel",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "db:wait": "node scripts/wait-for-postgres.mjs",
+    "db:migrate": "npm run db:wait && npm exec -w @cartos/commerce-core -- medusa db:migrate",
+    "env:sync": "node scripts/sync-root-env-to-apps.mjs",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml}\""
+  },
+  "devDependencies": {
+    "@medusajs/medusa": "2.13.6",
+    "vite": "^6.3.5",
+    "@types/node": "^22.14.1",
+    "@eslint/js": "^9.24.0",
+    "eslint": "^9.24.0",
+    "eslint-config-prettier": "^10.1.2",
+    "kill-port": "^2.0.1",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.29.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "npm@10.8.2",
+  "overrides": {
+    "ajv": "8.12.0",
+    "ajv-draft-04": "1.0.0"
+  }
+}

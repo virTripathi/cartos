@@ -1,0 +1,15 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalEnv": ["NODE_ENV", "DATABASE_URL", "REDIS_URL", "EVENT_ENGINE_URL", "AI_ENGINE_URL"],
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".medusa/**", "build/**", "public/build/**", "bootstrap/cache/**"]
+    },
+    "lint": {}
+  }
+}

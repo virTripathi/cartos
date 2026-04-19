@@ -1,0 +1,36 @@
+{
+  "name": "@cartos/event-engine",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "free-port": "kill-port 3001",
+    "dev": "npm run free-port && nest start --watch",
+    "build": "nest build",
+    "start": "node dist/main.js",
+    "lint": "eslint \"src/**/*.ts\" --max-warnings 0"
+  },
+  "dependencies": {
+    "@cartos/event-schema": "*",
+    "@cartos/utils": "*",
+    "@nestjs/bullmq": "^11.0.2",
+    "@nestjs/common": "^11.0.14",
+    "@nestjs/config": "^4.0.2",
+    "@nestjs/core": "^11.0.14",
+    "@nestjs/platform-express": "^11.0.14",
+    "axios": "^1.8.4",
+    "bullmq": "^5.48.1",
+    "ioredis": "^5.6.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "kill-port": "^2.0.1",
+    "@nestjs/cli": "^11.0.6",
+    "@nestjs/schematics": "^11.0.5",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.14.1",
+    "eslint": "^9.24.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.29.1"
+  }
+}
